@@ -46,4 +46,14 @@ Dans cet ordre :
 
 ## Limites de l'offre gratuite
 
-300 crédits par mois, avec arrêt de tous les projets une fois épuisés : 15 par mise en production, 20 par Go de bande passante, 10 par Go-heure de calcul, 2 par 10 000 requêtes. Regrouper les envois sur la branche de production et surveiller la consommation le premier mois.
+Le compte utilisé est sur l'offre "Free Legacy" (relevé le 3 décembre 2026) : 100 Go de bande passante, 300 minutes de build et 1 000 000 d'appels Edge Functions par mois, un build à la fois, remise à zéro le premier du mois. Surveiller la consommation le premier mois (Billing > Usage).
+
+Les nouveaux comptes sont sur une offre à crédits, avec des limites différentes.
+
+## Commentaire ajouté par Netlify
+
+L'offre gratuite insère un commentaire publicitaire dans le `<head>` des pages, ce qui provoque l'erreur React #418. L'Edge Function `netlify/edge-functions/strip-host-comment.ts` le retire. Après un changement d'offre ou une erreur dans la console, vérifier qu'elle est toujours utile et active.
+
+## Badge "Powered by Netlify"
+
+Il est affiché par défaut et recouvre le bouton "Prendre rdv" sur mobile. Le désactiver : Project configuration > General > Powered by Netlify badge > Configure, décocher puis Save.
