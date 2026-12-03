@@ -75,7 +75,7 @@ export default function Confidentialite() {
           <p>Pour faire fonctionner le service, elles transitent par des prestataires techniques qui n&apos;agissent que sur instruction :</p>
           <ul className={ul}>
             <li><strong className="font-semibold text-fg">Supabase</strong> : base de données où sont stockés les rendez-vous.</li>
-            <li><strong className="font-semibold text-fg">Vercel</strong> : hébergement du site et exécution des tâches automatiques (rappels, nettoyage).</li>
+            <li><strong className="font-semibold text-fg">{legal.host.name}</strong> : hébergement du site et exécution des tâches automatiques (rappels, nettoyage).</li>
             <li><strong className="font-semibold text-fg">Stripe</strong> : encaissement et remboursement de l&apos;acompte, uniquement lorsqu&apos;un acompte est demandé.</li>
             <li><strong className="font-semibold text-fg">Resend</strong> : envoi des emails de confirmation, de rappel et d&apos;annulation, uniquement si tu as renseigné ton email, et des notifications adressées à {site.name}.</li>
           </ul>

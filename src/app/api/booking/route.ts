@@ -3,6 +3,7 @@ import { bookingRequestSchema } from "@/lib/booking/schema";
 import { createBooking, toView } from "@/lib/booking/repo";
 import { handleError, jsonError, NO_STORE } from "@/lib/booking/http";
 import { hashIp } from "@/lib/booking/token";
+import { clientIp } from "@/lib/http/client-ip";
 import { barberNotice, clientConfirmation, manageUrl } from "@/lib/email/templates";
 import { sendMail } from "@/lib/email/send";
 
@@ -24,7 +25,7 @@ export async function POST(req: Request) {
   if (input.website) return jsonError("INVALID"); // honeypot rempli : bot
 
   try {
-    const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? req.headers.get("x-real-ip");
+    const ip = clientIp(req.headers);
     const { booking, token, cfg, checkoutUrl } = await createBooking({
       serviceId: input.serviceId,
       start: new Date(input.start),

@@ -9,11 +9,11 @@ import { cronAuthorized } from "@/lib/booking/cron-auth";
 export const dynamic = "force-dynamic";
 
 /**
- * Cron quotidien (vercel.json, ~17h-18h Paris) :
+ * Cron quotidien (vercel.json ou netlify/functions, ~17h-18h Paris) :
  *  - rappel EMAIL la veille, uniquement si le client a donné un email et a réservé plus de 24 h à l'avance ;
  *  - rappel SMS : branche prête mais inerte tant que getSmsProvider().enabled est false ;
  *  - purge des rdv de plus de 12 mois (durée de conservation annoncée dans les mentions légales).
- * Vercel envoie automatiquement `Authorization: Bearer $CRON_SECRET`.
+ * L'appelant envoie `Authorization: Bearer $CRON_SECRET`.
  */
 export async function GET(req: Request) {
   if (!cronAuthorized(req)) return new Response("Unauthorized", { status: 401 });

@@ -10,7 +10,9 @@ export const site = {
   timezone: "Europe/Paris",
   // Doit être défini en production (NEXT_PUBLIC_SITE_URL), sert aux métadonnées.
   url:
-    process.env.NEXT_PUBLIC_SITE_URL ??
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    // Netlify : adresse du site fournie au build (voir next.config.ts).
+    process.env.HOSTING_URL ||
     (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
 
   // Adresse PROVISOIRE, non confirmée : ne pas l'utiliser dans le JSON-LD ni la carte.
@@ -77,5 +79,8 @@ export const legal = {
   siret: null as string | null,
   contactEmail: process.env.NOTIFY_EMAIL ?? null, // TODO email réel de l'ami
   mediator: null as string | null, // médiateur de la consommation (obligatoire pour un pro qui vend à des consommateurs)
-  host: { name: "Vercel Inc.", address: "440 N Barranca Ave #4133, Covina, CA 91723, États-Unis", url: "https://vercel.com" },
+  host:
+    process.env.HOSTING === "netlify"
+      ? { name: "Netlify, Inc.", address: "101 2nd Street, San Francisco, CA 94105, États-Unis", url: "https://www.netlify.com" }
+      : { name: "Vercel Inc.", address: "440 N Barranca Ave #4133, Covina, CA 91723, États-Unis", url: "https://vercel.com" },
 } as const;

@@ -3,6 +3,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { clientIp } from "@/lib/http/client-ip";
 
 const COOKIE = "dysicut_admin";
 const TTL_S = 7 * 24 * 3600;
@@ -56,7 +57,7 @@ const attempts = new Map<string, { n: number; reset: number }>();
 /** Freine les essais de mot de passe (en memoire : suffit pour un compte unique, Supabase limite aussi). */
 export async function loginThrottled(): Promise<boolean> {
   const h = await headers();
-  const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
+  const ip = clientIp(h) ?? "local";
   const now = Date.now();
   const cur = attempts.get(ip);
   if (!cur || cur.reset < now) {

@@ -1,0 +1,7 @@
+# Configuration Netlify. Vercel lit vercel.json et ignore ce fichier.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"

@@ -9,7 +9,7 @@ import { sendMail } from "@/lib/email/send";
 export const dynamic = "force-dynamic";
 
 /**
- * Cron quotidien (vercel.json, ~7h30-8h30 Paris) : libère les rdv du jour dont le client n'a pas confirmé sa venue,
+ * Cron quotidien (vercel.json ou netlify/functions, ~7h30-8h30 Paris) : libère les rdv du jour dont le client n'a pas confirmé sa venue,
  * alors qu'il a reçu la demande la veille. Jamais touchés : rdv ajoutés à la main, rdv avec acompte payé, rdv sans
  * demande envoyée (client sans email, rdv pris moins de 24 h à l'avance), rdv qui commencent dans moins de 2 h.
  * Le client reçoit un email pour reprendre rdv s'il vient quand même.
